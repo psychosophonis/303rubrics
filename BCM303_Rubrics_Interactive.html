@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCM303 Assessment Rubrics — Draft 7</title>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: white;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 1.9em;
+            margin-bottom: 4px;
+            color: #1f3864;
+        }
+        
+        .subtitle {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+        
+        .slo-ref {
+            font-size: 0.82em;
+            color: #888;
+            margin-bottom: 28px;
+        }
+
+        /* Assessment switcher */
+        .assessment-switcher {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .assessment-switcher button {
+            padding: 9px 22px;
+            border: none;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .assessment-switcher button.active {
+            background: #1f3864;
+            color: white;
+        }
+
+        .assessment-switcher button:not(:last-child) {
+            border-right: 1px solid #ddd;
+        }
+        
+        .criterion-section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .criterion-title {
+            font-size: 1.3em;
+            margin-bottom: 6px;
+            color: #1f3864;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #e0e0e0;
+            page-break-after: avoid;
+        }
+
+        .criterion-slo {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 16px;
+        }
+        
+        .grade-box {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #fafafa;
+            border-left: 5px solid #ddd;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+        
+        .grade-box.hd { border-left-color: #27ae60; background: #f0f9f4; }
+        .grade-box.d  { border-left-color: #3498db; background: #f0f7fb; }
+        .grade-box.c  { border-left-color: #f0b429; background: #fef9f0; }
+        .grade-box.p  { border-left-color: #e67e22; background: #fdf5f0; }
+        .grade-box.f  { border-left-color: #c0392b; background: #fcf0f0; }
+        
+        .grade-header {
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .grade-text { font-size: 0.95em; color: #1a1a1a; }
+
+        .grade-text .threshold {
+            display: block;
+            margin-top: 8px;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .page-break { page-break-before: always; }
+        
+        /* Controls */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            max-width: 260px;
+            z-index: 1000;
+        }
+        
+        .controls.minimized { padding: 8px 12px; }
+        
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .controls.minimized .controls-header { margin-bottom: 0; }
+        
+        .controls-title { font-weight: 600; color: #1f3864; font-size: 0.9em; }
+        
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 18px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .controls-content { display: block; }
+        .controls.minimized .controls-content { display: none; }
+        
+        .control-group { margin-bottom: 14px; }
+        .control-group:last-child { margin-bottom: 0; }
+        
+        .control-label {
+            display: block;
+            font-size: 0.82em;
+            color: #666;
+            margin-bottom: 7px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        
+        .checkbox-group { display: flex; flex-direction: column; gap: 5px; }
+        
+        .checkbox-item { display: flex; align-items: center; gap: 8px; }
+        .checkbox-item input[type="checkbox"] { cursor: pointer; }
+        .checkbox-item label { font-size: 0.85em; cursor: pointer; }
+        
+        select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.85em;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .print-btn {
+            width: 100%;
+            padding: 9px;
+            background: #1f3864;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.88em;
+            margin-top: 12px;
+        }
+        
+        .print-btn:hover { background: #162a4e; }
+        
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 12px 0;
+        }
+        
+        @media print {
+            body { padding: 0; }
+            .controls { display: none; }
+            .assessment-switcher { display: none; }
+        }
+        
+        body.font-small .grade-text { font-size: 0.85em; }
+        body.font-small .criterion-title { font-size: 1.15em; }
+        body.font-small .grade-header { font-size: 0.9em; }
+        body.font-large .grade-text { font-size: 1.05em; }
+        body.font-large .criterion-title { font-size: 1.45em; }
+        body.font-large .grade-header { font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+    <div class="controls" id="controls">
+        <div class="controls-header" onclick="toggleControls()">
+            <span class="controls-title">Display Controls</span>
+            <button class="toggle-btn" id="toggle-btn">−</button>
+        </div>
+        <div class="controls-content">
+            <div class="control-group">
+                <span class="control-label">Criteria</span>
+                <div class="checkbox-group" id="criteria-checkboxes"></div>
+            </div>
+            <hr class="divider">
+            <div class="control-group">
+                <span class="control-label">Grades</span>
+                <div class="checkbox-group" id="grade-checkboxes"></div>
+            </div>
+            <hr class="divider">
+            <div class="control-group">
+                <label class="control-label" for="font-size">Font Size</label>
+                <select id="font-size" onchange="changeFontSize()">
+                    <option value="normal">Normal</option>
+                    <option value="small">Small</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+            <button class="print-btn" onclick="window.print()">Save as PDF</button>
+        </div>
+    </div>
+
+    <h1 id="main-title">BCM303 Assessment Rubrics</h1>
+    <p class="subtitle" id="main-subtitle"></p>
+    <p class="slo-ref"><strong>SLO 1:</strong> Collaborative media production strategies &nbsp;|&nbsp; <strong>SLO 2:</strong> Specialised production expertise &nbsp;|&nbsp; <strong>SLO 3:</strong> Communication and teamwork skills</p>
+
+    <div class="assessment-switcher">
+        <button id="btn-a1" class="active" onclick="switchAssessment('a1')">Assessment 1 — Collaborative Experiments</button>
+        <button id="btn-a2" onclick="switchAssessment('a2')">Assessment 2 — Segment Presentation</button>
+    </div>
+
+    <div id="content-container"></div>
+
+    <script>
+        /* ===== RUBRIC DATA ===== */
+
+        const GRADES = [
+            { id: "hd", shortName: "HD", fullName: "High Distinction (85–100)" },
+            { id: "d",  shortName: "D",  fullName: "Distinction (75–84)" },
+            { id: "c",  shortName: "C",  fullName: "Credit (65–74)" },
+            { id: "p",  shortName: "P",  fullName: "Pass (50–64)" },
+            { id: "f",  shortName: "F",  fullName: "Fail (0–49)" }
+        ];
+
+        const ASSESSMENTS = {
+
+            a1: {
+                title: "Assessment 1: Critical Reflection on Collaborative Experiments",
+                subtitle: "Individual Video Report, approx. 5 min — due Friday Week 7 — 50% of subject grade",
+                criteria: [
+                    {
+                        id: "collab",
+                        shortName: "Collaborative Process",
+                        fullTitle: "1. Reflection on Collaborative Process",
+                        slo: "SLOs 1, 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Identifies what's working in the collaboration, what's limiting it, and what could develop — and explains, with precision, why. Names specific decisions, exchanges, or turning points and locates their own role across the full range of the collaboration's dynamics, not just its problems.",
+                                threshold: "What lifts this to HD is the quality and range of the analysis — it is not sufficient to name specific instances; the explanation must show what they reveal about the conditions shaping how this group works."
+                            },
+                            d: {
+                                desc: "Identifies what's working and what needs improvement with reasons grounded in specific instances. Engages honestly with both the productive and limiting aspects of the collaboration, and locates their own role in each.",
+                                threshold: "What lifts this to D is grounding the assessment in specific instances across both what's working and what isn't — honest in both directions, not just the critical one."
+                            },
+                            c: {
+                                desc: "Identifies what's working and what isn't with some supporting detail. May weight one direction more than the other, or describe what happened without fully explaining what it means, but engagement across both dimensions is present.",
+                                threshold: "What lifts this to C is the presence of evaluative judgment across both what's working and what needs improvement — not just in one direction."
+                            },
+                            p: {
+                                desc: "Addresses the collaboration in recognisable terms and makes some attempt to identify what's working or what needs improvement.",
+                                threshold: "What lifts this to P is making a genuine attempt at evaluation in at least one direction, even if underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not address the collaboration in any substantive way, OR the reflection is purely descriptive with no evaluative dimension, OR the account is so general it could apply to any group in any project.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "outcomes",
+                        shortName: "Production Outcomes",
+                        fullTitle: "2. Reflection on Production Outcomes",
+                        slo: "SLOs 1, 2 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Identifies what's working in the experiments and what needs development, with precise reasons for each. Assesses the work as it exists on screen — what it achieves as well as what it doesn't — rather than the effort or intention behind it.",
+                                threshold: "What lifts this to HD is the precision of the reasoning across both dimensions — assessment specific enough that it could genuinely guide the next iteration of the work."
+                            },
+                            d: {
+                                desc: "Identifies what's working and what needs development with reasons grounded in the work itself. Engages with both the generative and the limiting aspects of the experiments.",
+                                threshold: "What lifts this to D is grounding the assessment in the work itself — it is not sufficient to say something works or doesn't; the reasons must come from what appears on screen, not from effort or intention."
+                            },
+                            c: {
+                                desc: "Describes the experiments and makes evaluative observations across what's working and what needs development. May assess effort or process rather than outcomes in places, but some engagement with the work as it exists on screen is present.",
+                                threshold: "What lifts this to C is the presence of evaluative judgment in both directions — some account of what's working as well as what needs development."
+                            },
+                            p: {
+                                desc: "Presents the experiments and makes some attempt to distinguish what's working from what needs development, even if at a general level.",
+                                threshold: "What lifts this to P is making a genuine attempt at evaluation in at least one direction, even if underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not evaluate the experiments in any meaningful sense, OR reflection is indistinguishable from description, OR observations are so vague as to apply to any experiment.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "contribution",
+                        shortName: "Contribution",
+                        fullTitle: "3. Reflection on Contribution",
+                        slo: "SLOs 2, 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Specifies what they did, what expertise or perspective they brought, and what difference it made to the collaboration. Identifies where their contribution fell short and what they would do differently.",
+                                threshold: "What lifts this to HD is the honesty and precision of the assessment — specifying not just what you contributed but what difference it made and where it fell short, without diplomatic vagueness."
+                            },
+                            d: {
+                                desc: "Gives a clear account of what they contributed — specific enough that the contribution is distinguishable from the group's collective work. Assesses the contribution honestly, including its limitations.",
+                                threshold: "What lifts this to D is the honesty of the assessment — an account that includes where your contribution was effective and where it wasn't, not just what you did."
+                            },
+                            c: {
+                                desc: "Identifies their contribution to the collaboration and makes some attempt to assess it. May remain vague about what was specifically theirs, or may describe the role without fully assessing its quality.",
+                                threshold: "What lifts this to C is the presence of evaluative judgment about the contribution — some account of its quality or effect, not just a list of tasks performed."
+                            },
+                            p: {
+                                desc: "Acknowledges a role in the group and names what that role involved at a basic level.",
+                                threshold: "What lifts this to P is specifying what you contributed — naming your role in enough detail that it's distinguishable from simply being part of the group."
+                            },
+                            f: {
+                                desc: "Fails to articulate contribution in any substantive way, OR the account is so vague it could apply to any member of any group, OR no attempt is made to assess the contribution.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "direction",
+                        shortName: "Direction & Learning",
+                        fullTitle: "4. Direction and Learning",
+                        slo: "SLOs 1, 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Identifies specific things to pursue, test, or resolve in the next phase and shows, with precision, how the experiments generated them — drawing on both what worked and what didn't. Articulates what they have learned from the process.",
+                                threshold: "What lifts this to HD is the precision of the connection — it is not sufficient to identify plausible next steps; the account must show specifically how the experiments generated them."
+                            },
+                            d: {
+                                desc: "Identifies meaningful possibilities for the next phase — drawing on both what's working and what needs development — and connects them to what the experiments revealed. Learning is articulated with enough specificity to show that something has genuinely changed.",
+                                threshold: "What lifts this to D is making the connection between the experiments and your next steps evident rather than assumed."
+                            },
+                            c: {
+                                desc: "Points toward next steps with some specificity and makes some attempt to connect them to what the experiments produced — generative as well as limiting.",
+                                threshold: "What lifts this to C is specifying what you're taking forward and why — some account of what the experiments generated, not just a statement that the work continues."
+                            },
+                            p: {
+                                desc: "Notes that work will continue and identifies in general terms what the next phase might involve.",
+                                threshold: "What lifts this to P is making a genuine attempt to identify what you've learned or what you'll do differently, even if underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not address direction or learning in any substantive way, OR forward planning is entirely disconnected from the experiments, OR there is no evidence that the process generated any learning.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "quality",
+                        shortName: "Production Quality",
+                        fullTitle: "5. Production Quality",
+                        slo: "SLO 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Direct-to-camera presentation meets a professional standard of communication and presentation. Experiment footage is selected and sequenced to do specific illustrative work — each clip shows something the spoken account needs the viewer to see.",
+                                threshold: "What lifts this to HD is the editorial judgment behind the footage selection — each clip appearing where it does specific illustrative work that the spoken account needs."
+                            },
+                            d: {
+                                desc: "Presentation is clear and assured. Footage is used purposefully as illustration and supports the spoken account at the points where it appears.",
+                                threshold: "What lifts this to D is purposeful footage selection — footage appearing where it does specific illustrative work, not just where it is generally relevant."
+                            },
+                            c: {
+                                desc: "Presentation is generally clear and the report is followable throughout. Footage is present and relevant.",
+                                threshold: "What lifts this to C is a presentation prepared and rehearsed to the point of clear communication, with relevant footage included."
+                            },
+                            p: {
+                                desc: "Presentation communicates the basic content of the report, even if unpolished. Footage is included.",
+                                threshold: "What lifts this to P is a report sufficiently prepared that its content is intelligible, with some footage from the experiments present."
+                            },
+                            f: {
+                                desc: "Presentation is unclear or so poorly produced as to impede communication, OR footage is absent, OR footage is present but irrelevant or without evident purpose.",
+                                threshold: null
+                            }
+                        }
+                    }
+                ]
+            },
+
+            a2: {
+                title: "Assessment 2: Segment Presentation and Reflection",
+                subtitle: "Individual Video Report, approx. 5 min — due after Week 13 — 50% of subject grade",
+                criteria: [
+                    {
+                        id: "presentation",
+                        shortName: "Segment Presentation",
+                        fullTitle: "1. Presentation of the Segment",
+                        slo: "SLOs 1, 2 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Explains what the segment is, what it was trying to achieve, and the key decisions that shaped how it was realised — giving the viewer genuine insight into the segment's logic, not just its content. Footage is selected to show the viewer what the spoken account describes.",
+                                threshold: "What lifts this to HD is illuminating the decisions behind the segment — not just covering aim and outcome but giving the viewer genuine insight into the logic that shaped the work."
+                            },
+                            d: {
+                                desc: "Covers aim and realisation with enough specificity that the viewer understands what the segment was trying to do and how it was made. Footage supports the account at the points where it appears.",
+                                threshold: "What lifts this to D is specificity about realisation — an account of the key production decisions specific enough that the viewer understands how the segment was made, not just what it was trying to do."
+                            },
+                            c: {
+                                desc: "Addresses what the segment is and what it was trying to do, with some account of how it was made. May describe content without explaining the decisions behind it, but the viewer can follow the account.",
+                                threshold: "What lifts this to C is the presence of some account of what the segment was trying to achieve and how it was approached — beyond describing its content."
+                            },
+                            p: {
+                                desc: "Gives a basic account of the segment — what it is and broadly what it was for.",
+                                threshold: "What lifts this to P is making a genuine attempt to explain what the segment was trying to achieve, even if underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not present the segment with clarity, OR the viewer cannot understand what was made or why, OR aim and realisation are absent from the account.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "evaluation",
+                        shortName: "Evaluation",
+                        fullTitle: "2. Evaluation",
+                        slo: "SLOs 1, 2 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Identifies specific strengths and specific limitations across concept, style, and execution, naming particular moments, choices, or elements and explaining precisely why they work or don't. Assessment is honest in both directions.",
+                                threshold: "What lifts this to HD is the quality of the critical reasoning — it is not sufficient to identify strengths and limitations; the explanation of why particular elements work or fail must demonstrate genuine critical insight rather than diplomatic balance."
+                            },
+                            d: {
+                                desc: "Identifies genuine strengths and genuine limitations with specificity across concept, style, and execution. Assessment is grounded in the work rather than in effort or intent.",
+                                threshold: "What lifts this to D is grounding each strength and limitation in specific elements of the segment, with honest assessment in both directions."
+                            },
+                            c: {
+                                desc: "Makes evaluative observations across the segment that go beyond description. May assess effort and intent rather than achieved outcomes, but some critical engagement with the work as it exists is present.",
+                                threshold: "What lifts this to C is the presence of evaluative judgment about what works and what doesn't — some critical engagement with the work as it exists, beyond description."
+                            },
+                            p: {
+                                desc: "Identifies at least some strengths or limitations of the segment, even if at a surface level.",
+                                threshold: "What lifts this to P is making a genuine attempt to evaluate the segment — identifying at least some strengths or limitations, however underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not evaluate the segment in any meaningful sense, OR evaluation is purely positive and uncritical, OR limitations are not identified, OR assessment addresses effort rather than outcome.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "contribution",
+                        shortName: "Contribution",
+                        fullTitle: "3. Reflection on Contribution",
+                        slo: "SLOs 2, 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Specifies what they did, what expertise or perspective they brought, and how that contribution shaped the segment's outcome. Where applicable, addresses contribution to the broader program with the same specificity. Assesses the contribution honestly — including where it fell short.",
+                                threshold: "What lifts this to HD is the precision and honesty of the assessment — specifying not just what you contributed but how it shaped the outcome and where it fell short, without diplomatic vagueness."
+                            },
+                            d: {
+                                desc: "Gives a clear and specific account of their contribution to the segment, distinguishable from the group's collective work. Where applicable, addresses contribution to the broader program. Assessment is honest rather than purely self-promotional.",
+                                threshold: "What lifts this to D is the honesty of the assessment — an account that includes where your contribution was effective and where it wasn't, not just what you did."
+                            },
+                            c: {
+                                desc: "Identifies their contribution to the segment and makes some attempt to assess it. May remain vague about what was specifically theirs or how it shaped the work.",
+                                threshold: "What lifts this to C is the presence of evaluative judgment about the contribution — some account of its quality or effect, not just a list of tasks performed."
+                            },
+                            p: {
+                                desc: "Acknowledges a role in the segment and names what that role involved at a basic level.",
+                                threshold: "What lifts this to P is specifying what you contributed — naming your role in enough detail that it's distinguishable from simply being part of the group."
+                            },
+                            f: {
+                                desc: "Fails to articulate contribution in any meaningful way, OR the account is too vague to distinguish their role from any other group member's, OR self-assessment is entirely absent.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "learning",
+                        shortName: "Process & Learning",
+                        fullTitle: "4. Collaborative Process and Learning",
+                        slo: "SLOs 1, 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Reflects on specific moments, decisions, or difficulties across the whole project and explains, with precision, what they reveal about how the collaboration worked. Articulates what they can now do or understand that they couldn't before, including learning from what didn't work.",
+                                threshold: "What lifts this to HD is the analytical precision of the reflection — it is not sufficient to reflect on the collaboration in general terms; the account must be grounded in the specifics of this project in a way that demonstrates genuine insight into how it worked and what you've taken from it."
+                            },
+                            d: {
+                                desc: "Reflection on process is grounded in particular moments or encounters rather than general claims. Learning is articulated with enough specificity to show that something has genuinely changed.",
+                                threshold: "What lifts this to D is grounding the reflection in specific moments or decisions — identifying what they reveal rather than making general claims about the experience."
+                            },
+                            c: {
+                                desc: "Addresses collaborative process and learning with some specificity. May gesture at growth without fully specifying what changed or how.",
+                                threshold: "What lifts this to C is specifying what you're taking from the experience — some account of what specifically changed or what you now understand, not just that learning occurred."
+                            },
+                            p: {
+                                desc: "Reflects on the collaboration and identifies some learning, even if at a general level.",
+                                threshold: "What lifts this to P is making a genuine attempt to identify what you learned — some engagement with the question of what the project gave you, even if underdeveloped."
+                            },
+                            f: {
+                                desc: "Does not reflect on the collaborative process in any substantive way, OR learning claims are so general they could apply to any student on any project, OR the reflection fails to engage the specifics of this project.",
+                                threshold: null
+                            }
+                        }
+                    },
+                    {
+                        id: "quality",
+                        shortName: "Production Quality",
+                        fullTitle: "5. Production Quality",
+                        slo: "SLO 3 | 20%",
+                        grades: {
+                            hd: {
+                                desc: "Direct-to-camera presentation meets a professional standard of communication and presentation. Segment footage is selected and sequenced to do specific illustrative work — each clip shows something the spoken account needs the viewer to see.",
+                                threshold: "What lifts this to HD is the editorial judgment behind the footage selection — each clip appearing where it does specific illustrative work that the spoken account needs."
+                            },
+                            d: {
+                                desc: "Presentation is clear and assured. Footage is used purposefully as illustration and supports the spoken account at the points where it appears.",
+                                threshold: "What lifts this to D is purposeful footage selection — footage appearing where it does specific illustrative work, not just where it is generally relevant."
+                            },
+                            c: {
+                                desc: "Presentation is generally clear and the report is followable throughout. Footage is present and relevant.",
+                                threshold: "What lifts this to C is a presentation prepared and rehearsed to the point of clear communication, with relevant footage included."
+                            },
+                            p: {
+                                desc: "Presentation communicates the basic content of the report, even if unpolished. Footage is included.",
+                                threshold: "What lifts this to P is a report sufficiently prepared that its content is intelligible, with some footage from the segment present."
+                            },
+                            f: {
+                                desc: "Presentation is unclear or so poorly produced as to impede communication, OR footage is absent, OR footage is present but irrelevant or used without evident purpose.",
+                                threshold: null
+                            }
+                        }
+                    }
+                ]
+            }
+        };
+
+        /* ===== APPLICATION LOGIC ===== */
+
+        let currentAssessment = 'a1';
+        let selectedCriteria = new Set();
+        let selectedGrades = new Set(GRADES.map(g => g.id));
+
+        function switchAssessment(id) {
+            currentAssessment = id;
+            document.getElementById('btn-a1').classList.toggle('active', id === 'a1');
+            document.getElementById('btn-a2').classList.toggle('active', id === 'a2');
+            initializeCriteriaCheckboxes();
+            renderContent();
+        }
+
+        function initializeCriteriaCheckboxes() {
+            const data = ASSESSMENTS[currentAssessment];
+            selectedCriteria = new Set(data.criteria.map(c => c.id));
+            const container = document.getElementById('criteria-checkboxes');
+            container.innerHTML = data.criteria.map(c => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="crit-${c.id}" checked onchange="toggleCriterion('${c.id}')">
+                    <label for="crit-${c.id}">${c.shortName}</label>
+                </div>
+            `).join('');
+        }
+
+        function initializeGradeCheckboxes() {
+            const container = document.getElementById('grade-checkboxes');
+            container.innerHTML = GRADES.map(g => `
+                <div class="checkbox-item">
+                    <input type="checkbox" id="grade-${g.id}" checked onchange="toggleGrade('${g.id}')">
+                    <label for="grade-${g.id}">${g.shortName}</label>
+                </div>
+            `).join('');
+        }
+
+        function toggleCriterion(id) {
+            selectedCriteria.has(id) ? selectedCriteria.delete(id) : selectedCriteria.add(id);
+            renderContent();
+        }
+
+        function toggleGrade(id) {
+            selectedGrades.has(id) ? selectedGrades.delete(id) : selectedGrades.add(id);
+            renderContent();
+        }
+
+        function toggleControls() {
+            const controls = document.getElementById('controls');
+            const btn = document.getElementById('toggle-btn');
+            controls.classList.toggle('minimized');
+            btn.textContent = controls.classList.contains('minimized') ? '+' : '−';
+        }
+
+        function changeFontSize() {
+            const size = document.getElementById('font-size').value;
+            document.body.className = size === 'normal' ? '' : `font-${size}`;
+        }
+
+        function renderContent() {
+            const data = ASSESSMENTS[currentAssessment];
+            document.getElementById('main-subtitle').textContent = data.subtitle;
+
+            const filteredCriteria = data.criteria.filter(c => selectedCriteria.has(c.id));
+
+            const html = filteredCriteria.map((criterion, index) => {
+                const gradesHTML = GRADES
+                    .filter(g => selectedGrades.has(g.id))
+                    .map(g => {
+                        const gradeData = criterion.grades[g.id];
+                        const thresholdHTML = gradeData.threshold
+                            ? `<span class="threshold">${gradeData.threshold}</span>`
+                            : '';
+                        return `
+                            <div class="grade-box ${g.id}">
+                                <div class="grade-header">${g.shortName} — ${g.fullName}</div>
+                                <div class="grade-text">${gradeData.desc}${thresholdHTML}</div>
+                            </div>
+                        `;
+                    }).join('');
+
+                return `
+                    <div class="criterion-section ${index > 0 ? 'page-break' : ''}">
+                        <h2 class="criterion-title">${criterion.fullTitle}</h2>
+                        <p class="criterion-slo">${criterion.slo}</p>
+                        ${gradesHTML}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('content-container').innerHTML = html;
+        }
+
+        // Init
+        initializeCriteriaCheckboxes();
+        initializeGradeCheckboxes();
+        renderContent();
+    </script>
+</body>
+</html>
